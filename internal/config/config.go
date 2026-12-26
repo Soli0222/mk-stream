@@ -1,3 +1,4 @@
+// Package config loads settings from the environment, with .env as a fallback.
 package config
 
 import (

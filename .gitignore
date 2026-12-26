@@ -24,4 +24,16 @@
 go.work
 
 .DS_Store
-.env
+.idea/
+.vscode/
+.env*
+!.env.example
+!.env.*.example
+
+# Generated output
+/bin/
+/build/
+/dist/
+/coverage/
+/.cache/
+/mk-stream

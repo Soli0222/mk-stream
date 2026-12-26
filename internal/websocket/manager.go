@@ -1,3 +1,4 @@
+// Package websocket manages the connection to the Misskey streaming API.
 package websocket
 
 import (
@@ -120,7 +121,7 @@ func (m *Manager) Disconnect() {
 		m.logger.Error("Close message sending error", "error", err)
 	}
 
-	m.conn.Close()
+	_ = m.conn.Close()
 }
 
 // connectWebSocket はWebSocket接続を確立する

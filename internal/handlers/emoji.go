@@ -1,3 +1,4 @@
+// Package handlers turns custom emoji lifecycle events into local notes.
 package handlers
 
 import (
