@@ -1,3 +1,4 @@
+// Package misskey posts local notes through the Misskey HTTP API.
 package misskey
 
 import (
@@ -62,7 +63,7 @@ func (c *Client) PostNote(text string, visibility string, localOnly bool) error 
 	if err != nil {
 		return fmt.Errorf("request sending error: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	// レスポンスの確認
 	if resp.StatusCode >= 400 {

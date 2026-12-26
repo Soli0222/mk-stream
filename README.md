@@ -113,6 +113,17 @@ docker build -t mk-stream:latest .
 
 ## 開発
 
+### 外部認証なしのローカル QA
+
+リポジトリルートで `go.mod` に記載の Go を使います。ローカル QA では実 Misskey に接続せず、テスト用に隔離された環境変数と `.env` で設定読み込みを検証します。
+
+```sh
+go test -race -count=1 ./...
+go build ./...
+```
+
+テストとビルドは実サービスに接続せず完了します。 任意で `lefthook install` を実行するとコミット前に Go の lint を実行できます（CI と同じ版の `golangci-lint` が必要です）。手動では `lefthook run pre-commit` を実行します。
+
 ### プロジェクト構造
 
 ```

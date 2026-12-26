@@ -1,3 +1,4 @@
+// Package models defines the wire payloads for the Misskey streaming API.
 package models
 
 // ConnectMessage はWebSocketへの接続メッセージ

@@ -1,3 +1,4 @@
+// Command mk-stream relays Misskey stream events as local notes.
 package main
 
 import (
