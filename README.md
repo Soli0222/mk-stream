@@ -73,21 +73,12 @@ MK-Streamは、Misskeyサーバーのストリーミング APIを監視し、特
 
 ### Kubernetes でのデプロイ（Helm）
 
-1. Helm チャートをカスタマイズします：
-   ```bash
-   cd helm
-   ```
-   
-   values.yaml を必要に応じて編集します。
+`charts/mk-stream` を使います。`helm/` は旧チャートです。
 
-2. シークレットを設定します：
-   ```
-   # secret.yaml を編集して API トークンを設定
-   ```
-
-3. Helm チャートをデプロイします：
+1. `charts/mk-stream/values.yaml` を参考に、`env` の `HOST` と、`TOKEN` を含む既存 Secret の名前を `secrets.secretName` に設定した values ファイルを作ります。1Password を使う場合は `onePassword` で設定します。
+2. Helm チャートをデプロイします。
    ```bash
-   helm install mk-stream . -f values.yaml
+   helm install mk-stream ./charts/mk-stream -f values.local.yaml
    ```
 
 ## ビルド方法

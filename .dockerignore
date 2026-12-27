@@ -1,1 +1,4 @@
 charts/
+helm/
+.git
+**/.env*

@@ -13,6 +13,7 @@ A Helm chart for Kubernetes
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
+| automountServiceAccountToken | bool | `false` |  |
 | env[0].name | string | `"HOST"` |  |
 | env[0].value | string | `"example.tld"` |  |
 | fullnameOverride | string | `""` |  |
@@ -27,14 +28,19 @@ A Helm chart for Kubernetes
 | onePassword.itemPath | string | `"vaults/Kubernetes/items/mk-stream-secret"` |  |
 | podAnnotations | object | `{}` |  |
 | podLabels | object | `{}` |  |
-| podSecurityContext | object | `{}` |  |
+| podSecurityContext.runAsGroup | int | `65532` |  |
+| podSecurityContext.runAsNonRoot | bool | `true` |  |
+| podSecurityContext.runAsUser | int | `65532` |  |
+| podSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` |  |
 | readinessProbe | object | `{}` |  |
 | replicaCount | int | `1` |  |
 | resources | object | `{}` |  |
 | secrets.env[0].key | string | `"TOKEN"` |  |
 | secrets.env[0].name | string | `"TOKEN"` |  |
 | secrets.secretName | string | `""` |  |
-| securityContext | object | `{}` |  |
+| securityContext.allowPrivilegeEscalation | bool | `false` |  |
+| securityContext.capabilities.drop[0] | string | `"ALL"` |  |
+| securityContext.readOnlyRootFilesystem | bool | `true` |  |
 | tolerations | list | `[]` |  |
 
 ----------------------------------------------
