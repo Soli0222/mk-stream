@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.2](https://github.com/Soli0222/mk-stream/compare/v2.3.1...v2.3.2) (2027-01-02)
+
+
+### バグ修正・依存関係の更新
+
+* harden container and Helm defaults ([#96](https://github.com/Soli0222/mk-stream/issues/96)) ([d308563](https://github.com/Soli0222/mk-stream/commit/d308563318e3989a914acf12c784ae5d7edbabd6))
+
 ## [2.3.1](https://github.com/Soli0222/mk-stream/compare/v2.3.0...v2.3.1) (2026-10-16)
 
 
